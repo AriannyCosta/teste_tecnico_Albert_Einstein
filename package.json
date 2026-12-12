@@ -1,0 +1,15 @@
+{
+  "name": "conduit-cypress-suite",
+  "private": true,
+  "description": "Suíte enxuta de integração UI e API da aplicação Conduit.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:headed": "cypress run --headed --browser chrome"
+  },
+  "devDependencies": {
+    "@testing-library/cypress": "^10.0.3",
+    "cypress": "^15.8.1",
+    "typescript": "^5.9.3"
+  }
+}
