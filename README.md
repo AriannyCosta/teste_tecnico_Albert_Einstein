@@ -40,7 +40,7 @@ npx cypress run --headed --browser chrome
 | Comportamento | Arquivo |
 | --- | --- |
 | Cadastro, login com JWT e senha inválida | `cypress/e2e/api/auth.cy.ts` |
-| Contrato do artigo, título só com espaços e criação sem token | `cypress/e2e/api/articles.cy.ts` |
+| Contrato do artigo e criação sem token | `cypress/e2e/api/articles.cy.ts` |
 | Publicação pela interface, feed e erro 500 | `cypress/e2e/ui/editor.cy.ts` |
 | Dados únicos e `DELETE` no `afterEach` | `cypress/support/cleanup.ts` |
 

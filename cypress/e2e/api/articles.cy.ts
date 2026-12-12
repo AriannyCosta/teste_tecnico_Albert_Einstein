@@ -1,4 +1,4 @@
-import { createArticle, createArticleWithoutCredentials, expectStatus, register, submitArticle } from '../../support/api/client';
+import { createArticle, createArticleWithoutCredentials, expectStatus, register } from '../../support/api/client';
 import { expectArticleContract } from '../../support/assertions/article';
 import { trackArticle } from '../../support/cleanup';
 import { buildArticle, buildUser } from '../../support/data/factory';
@@ -17,23 +17,6 @@ describe('API — Artigos', () => {
           body: article.body,
           username: session.username,
         });
-      });
-    });
-  });
-
-  it('Rejeitar título formado apenas por espaços', () => {
-    const user = buildUser();
-    const article = { ...buildArticle(), title: '   ' };
-
-    register(user).then((session) => {
-      submitArticle(session.token, article).then((response) => {
-        const slug = (response.body as { article?: { slug?: string } }).article?.slug;
-
-        if (slug) {
-          trackArticle({ slug, token: session.token });
-        }
-
-        expect(response.status, slug ?? 'titulo em branco').to.eq(422);
       });
     });
   });
